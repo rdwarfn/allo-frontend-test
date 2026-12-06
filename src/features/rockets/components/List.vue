@@ -3,7 +3,31 @@
     :items="dataStore"
     :items-per-page="itemsPerPage"
     :loading="loading"
+    :search="search"
   >
+    <template v-slot:header>
+      <div class="d-flex align-center justify-space-between pa-2 mb-5">
+        <h1 class="text-headline-medium font-weight-bold">
+          <div class="text-truncate">
+            Rocket List
+          </div>
+        </h1>
+
+        <v-text-field
+          v-model.lazy="search"
+          density="comfortable"
+          placeholder="Search"
+          prepend-inner-icon="mdi-magnify"
+          variant="solo"
+          clearable
+          hide-details
+          max-width="300px"
+        ></v-text-field>
+        <!-- <v-toolbar class="px-2 d-flex">
+        </v-toolbar> -->
+      </div>
+    </template>
+
     <template v-slot:default="{ items }">
       <v-row>
         <v-col
@@ -74,7 +98,8 @@
 </template>
 
 <script lang="ts" setup>
-import type { Rocket } from "../types/space";
+import { shallowRef } from "vue";
+import type { Rocket } from "../types/rocket.types";
 import Item from "./Item.vue"
 
 defineProps({
@@ -82,4 +107,6 @@ defineProps({
   itemsPerPage: Number,
   loading: Boolean
 });
+
+const search = shallowRef("")
 </script>
