@@ -1,3 +1,9 @@
+export interface PaginatedResponse<T> {
+  count: number
+  next?: string | null
+  previous?: string | null
+  results: T[]
+}
 
 export interface Rocket {
   id: number
@@ -80,7 +86,7 @@ export interface Program {
   info_url?: string
   wiki_url: string
   mission_patches: any[]
-  type: Type
+  type: ProgramType
 }
 
 export interface Agency {
@@ -90,7 +96,7 @@ export interface Agency {
   type: string
 }
 
-export interface Type {
+export interface ProgramType {
   id: number
   name: string
 }
