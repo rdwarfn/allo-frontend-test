@@ -2,9 +2,21 @@
   <v-data-iterator
     :items="dataStore"
     :items-per-page="itemsPerPage"
-    :loading="loading"
+    :loading="isPending"
     :search="search"
   >
+    <template #no-data>
+      <v-container class="text-center align-center pa-5">
+        <div class="text-headline-medium mb-5">
+          <h2 v-if="!isError">No items available yet</h2>
+          <h2 v-else>
+            {{ errorText }}
+          </h2>
+        </div>
+        <v-btn size="large" @click="retry">Retry</v-btn>
+      </v-container>
+    </template>
+
     <template v-slot:header>
       <div class="d-flex align-center justify-space-between pa-2 mb-5">
         <h1 class="text-headline-medium font-weight-bold">
@@ -22,9 +34,13 @@
           clearable
           hide-details
           max-width="300px"
+          :disabled="!dataStore.length"
         ></v-text-field>
-        <!-- <v-toolbar class="px-2 d-flex">
-        </v-toolbar> -->
+
+        <v-btn
+          :id="idActivatorTarget"
+          width="204"
+        >Create Rocket</v-btn>
       </div>
     </template>
 
@@ -38,10 +54,16 @@
           xl="3"
         >
           <Item
-            :rocket_image="item.raw.image_url"
-            :rocket_name="item.raw.full_name"
-            :subtitle="item.raw.family"
+            :rocket-id="item.raw.id"
+            :rocket-image="item.raw.image_url"
+            :rocket-name="item.raw.full_name"
             :description="item.raw.description"
+            :family="item.raw.family"
+            :launch-cost="item.raw.launch_cost"
+            :country="item.raw.manufacturer?.country_code"
+            :first-flight="item.raw.maiden_flight"
+            :card-props="{ to: `/rockets/${item.raw.id}` }"
+            :img-props="{ height: 300 }"
           />
         </v-col>
       </v-row>
@@ -100,13 +122,17 @@
 <script lang="ts" setup>
 import { shallowRef } from "vue";
 import type { Rocket } from "../types/rocket.types";
-import Item from "./Item.vue"
+import Item from "./Item.vue";
 
-defineProps({
-  dataStore: Array<Rocket>,
-  itemsPerPage: Number,
-  loading: Boolean
-});
+const { itemsPerPage = 6, idActivatorTarget = "create-rocket" } = defineProps<{
+  dataStore: Rocket[]
+  itemsPerPage: number
+  isPending: boolean
+  isError: boolean
+  errorText?: string | null
+  retry: () => void,
+  idActivatorTarget?: string
+}>();
 
-const search = shallowRef("")
+const search = shallowRef("");
 </script>
