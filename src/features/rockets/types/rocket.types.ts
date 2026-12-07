@@ -100,3 +100,31 @@ export interface ProgramType {
   id: number
   name: string
 }
+
+export interface CreateRocketPayload {
+  name: string
+  full_name: string
+  family: string
+  variant: string
+  description: string
+  active: boolean
+  reusable: boolean
+  min_stage: number
+  max_stage: number
+  length: number
+  diameter: number
+  launch_mass: number
+  leo_capacity?: number
+  gto_capacity?: number
+  to_thrust?: number
+  image_url?: string
+  wiki_url: string
+  manufacturer_id: number
+}
+
+export interface RocketQueryParams {
+  limit?: number
+  offset?: number
+  manufacturer_name?: string
+  mode?: "detailed" | "list"
+}
